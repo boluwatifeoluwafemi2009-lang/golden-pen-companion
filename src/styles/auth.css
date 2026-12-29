@@ -1,0 +1,10 @@
+.auth{width:min(26rem,100% - 2.5rem);margin:2rem auto}
+.auth h1{margin-block:1rem}
+.auth form,.auth label{display:grid;gap:.35rem}
+.auth form{gap:1rem}
+.auth input{font:inherit;padding:.7rem;border:1px solid var(--line);border-radius:6px}
+.auth .btn{border:0;font:inherit;font-weight:600;cursor:pointer;justify-self:start}
+.auth .btn:disabled{opacity:.6}
+.auth p{margin-block:1rem}
+.auth p a{margin-right:1rem}
+.bar nav{display:flex;gap:1rem;flex-wrap:wrap;justify-content:flex-end}
