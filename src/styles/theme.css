@@ -1,0 +1,29 @@
+:root{--cream:#f7f6f2;--card:#fff;--shadow:0 6px 24px rgba(15,31,61,.08)}
+body{background:var(--cream)}
+.bar{position:relative;padding-block:1.2rem}
+.bar strong{display:flex;align-items:center;gap:.6rem}
+.bar strong::before{content:'GP';display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:10px;background:var(--navy);color:#e6c66a;font-size:1rem}
+.bar nav a{font-weight:600;text-decoration:none}
+.btn{border-radius:999px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.hero{padding-block:6rem}
+.hero .btn{background:#e6c66a;color:var(--navy)}
+main.wrap>h1{background:var(--navy);color:#fff;border-radius:18px;border-bottom:5px solid var(--gold);padding:2.2rem 1.5rem;margin-block:.5rem 1rem;font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.2}
+.group{border:0;padding-block:1.5rem;grid-template-columns:1fr!important}
+.group h2{font-size:1.5rem;border-left:4px solid var(--gold);padding-left:.75rem}
+.group>dl,.group .auth dl{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.group>dl>div,.group .auth{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:1.25rem}
+.group>dl>div{border-top:4px solid var(--navy)}
+.group>dl dt{font-size:1.1rem}
+.group>dl .btn{display:block;margin-top:.8rem;border:0;cursor:pointer;font:inherit;font-weight:600}
+.group .auth{width:100%}
+.group .auth dt{font-size:.85rem;color:var(--muted)}
+.group .auth dd{color:var(--navy);font-weight:600}
+dd em{display:inline-block;margin-top:.6rem;font-style:normal;font-size:.8rem;background:#f6eed5;color:#6d5315;border-radius:999px;padding:.15rem .7rem}
+main.auth{background:var(--card);border-radius:18px;box-shadow:var(--shadow);border-top:5px solid var(--gold);padding:1.5rem}
+.auth input{background:#fff;width:100%;border-radius:10px}
+.auth button:not(.btn){font:inherit;background:none;border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;cursor:pointer;justify-self:start}
+.auth .bubble{white-space:pre-wrap;padding:.9rem 1rem;border-radius:16px;margin-block:.7rem}
+.auth .bubble.student{background:var(--navy);color:#fff;margin-left:2rem}
+.auth .bubble.student b{color:#e6c66a}
+.auth .bubble.tutor{background:var(--cream);border:1px solid var(--line);margin-right:1rem}

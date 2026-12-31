@@ -33,7 +33,7 @@ export default function AITutor({ onBack }) {
       <button onClick={onBack}>Back to dashboard</button>
       <h1>AI Learning Room</h1>
       {messages.map((m, i) => (
-        <p key={i} style={{ whiteSpace: 'pre-wrap' }}><b>{m.role === 'tutor' ? 'Tutor' : 'You'}:</b> {m.text}</p>
+        <p key={i} className={'bubble ' + m.role}><b>{m.role === 'tutor' ? 'Tutor' : 'You'}:</b> {m.text}</p>
       ))}
       <form onSubmit={ask}>
         <label>Your question<input value={question} onChange={e => setQuestion(e.target.value)} required maxLength={4000} /></label>
