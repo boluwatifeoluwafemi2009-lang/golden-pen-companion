@@ -30,13 +30,20 @@ export default function Dashboard({ user }) {
 
   return (
     <>
-      <header className="bar wrap">
+      <div className="portal">
+      <aside>
         <strong>Golden Pen</strong>
-        <button className="btn" style={{ border: 0, cursor: 'pointer' }} onClick={() => { location.hash = ''; supabase.auth.signOut() }}>Log out</button>
-      </header>
-      <main className="wrap">
+        <nav>
+          <a href="#home">Dashboard</a>
+          <a href="#profile">Profile</a>
+          <button onClick={() => setTutor(true)}>AI Tutor</button>
+          {groups.map(g => <a key={g.name} href={'#' + g.name.replaceAll(' ', '-')}>{g.name}</a>)}
+          <button onClick={() => { location.hash = ''; supabase.auth.signOut() }}>Log out</button>
+        </nav>
+      </aside>
+      <main id="home">
         <h1>Welcome, {p.full_name || user.email}</h1>
-        <section className="group">
+        <section className="group" id="profile">
           <h2>Profile</h2>
           <div className="auth" style={{ margin: 0 }}>
             {editing ? (
@@ -55,12 +62,13 @@ export default function Dashboard({ user }) {
           </div>
         </section>
         {groups.map(g => (
-          <section className="group" key={g.name}>
+          <section className="group" key={g.name} id={g.name.replaceAll(' ', '-')}>
             <h2>{g.name}</h2>
             <dl>{g.tools.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text} {name === 'AI Learning Room' ? <button className="btn" onClick={() => setTutor(true)}>Open</button> : <em>Coming soon.</em>}</dd></div>)}</dl>
           </section>
         ))}
       </main>
+      </div>
     </>
   )
 }
