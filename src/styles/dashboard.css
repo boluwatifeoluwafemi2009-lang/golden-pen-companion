@@ -1,0 +1,338 @@
+
+/* GOLDEN PEN LEARNING COMPANION
+   Premium Editorial Dashboard
+*/
+
+.dashboard {
+  min-height: 100vh;
+  background: #f7f6f2;
+  color: #1c2538;
+  font-family: 'Figtree', system-ui, sans-serif;
+}
+
+.dash-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dash-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background: #0f1f3d;
+  color: #fff;
+  padding: 32px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-brand {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.dash-brand span {
+  color: #c5a45b;
+}
+
+.dash-tagline {
+  color: #aeb8c9;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 45px;
+}
+
+.dash-nav-label {
+  color: #9ca9bd;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin: 22px 0 12px;
+}
+
+.dash-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dash-nav button {
+  background: transparent;
+  border: 0;
+  color: #cbd2df;
+  text-align: left;
+  padding: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background .2s;
+}
+
+.dash-nav button:hover,
+.dash-nav button.active {
+  background: #263958;
+  color: #fff;
+}
+
+.dash-nav button.active {
+  border-left: 3px solid #c5a45b;
+}
+
+.dash-sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid #34435d;
+  padding-top: 20px;
+}
+
+.dash-logout {
+  width: 100%;
+  border: 1px solid #53617a;
+  color: #fff;
+  background: transparent;
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.dash-main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px 5%;
+}
+
+.dash-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #deddd7;
+  padding-bottom: 22px;
+  margin-bottom: 38px;
+}
+
+.dash-top-label {
+  color: #737b88;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.dash-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.dash-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0f1f3d;
+  color: #fff;
+  font-family: Georgia, serif;
+}
+
+.dash-welcome {
+  margin-bottom: 35px;
+}
+
+.dash-welcome small {
+  color: #a8842c;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.dash-welcome h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 4vw, 43px);
+  font-weight: 400;
+  color: #0f1f3d;
+  margin: 12px 0;
+}
+
+.dash-welcome p {
+  color: #687181;
+  font-size: 14px;
+}
+
+.dash-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 35px 0 18px;
+}
+
+.dash-section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  color: #0f1f3d;
+}
+
+.dash-section-heading span {
+  font-size: 12px;
+  color: #7c8491;
+}
+
+.dash-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid #e2e0d9;
+  background: #fff;
+  margin-bottom: 38px;
+}
+
+.dash-info {
+  padding: 20px;
+  border-right: 1px solid #e2e0d9;
+}
+
+.dash-info:last-child {
+  border-right: 0;
+}
+
+.dash-info small {
+  display: block;
+  color: #7b8290;
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.dash-info strong {
+  font-size: 14px;
+  color: #182744;
+  font-weight: 600;
+}
+
+.dash-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dash-tool {
+  background: #fff;
+  border: 1px solid #e4e1da;
+  padding: 23px;
+  text-align: left;
+  cursor: pointer;
+  min-height: 155px;
+  transition: border-color .2s, transform .2s;
+  color: #1c2538;
+}
+
+.dash-tool:hover {
+  border-color: #a8842c;
+  transform: translateY(-2px);
+}
+
+.dash-tool-number {
+  display: block;
+  font-family: Georgia, serif;
+  color: #a8842c;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.dash-tool h3 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: #0f1f3d;
+  margin-bottom: 9px;
+}
+
+.dash-tool p {
+  font-size: 12px;
+  color: #737b88;
+  line-height: 1.6;
+}
+
+.dash-tool-arrow {
+  display: block;
+  text-align: right;
+  color: #a8842c;
+  margin-top: 12px;
+}
+
+.dash-notice {
+  margin-top: 35px;
+  padding: 20px;
+  background: #eeece5;
+  border-left: 3px solid #a8842c;
+  font-size: 13px;
+  color: #566076;
+  line-height: 1.7;
+}
+
+.dash-content-panel {
+  background: #fff;
+  border: 1px solid #e4e1da;
+  padding: 28px;
+  margin-top: 25px;
+}
+
+.dash-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .dash-sidebar {
+    width: 205px;
+  }
+
+  .dash-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dash-info:nth-child(2) {
+    border-right: 0;
+  }
+
+  .dash-info:nth-child(-n+2) {
+    border-bottom: 1px solid #e2e0d9;
+  }
+
+  .dash-tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dash-layout {
+    display: block;
+  }
+
+  .dash-sidebar {
+    display: none;
+  }
+
+  .dash-main {
+    padding: 20px 17px 40px;
+  }
+
+  .dash-topbar {
+    margin-bottom: 28px;
+  }
+
+  .dash-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-info {
+    padding: 15px;
+  }
+
+  .dash-welcome h1 {
+    font-size: 31px;
+  }
+
+  .dash-section-heading h2 {
+    font-size: 20px;
+  }
+}

@@ -4,7 +4,7 @@ import Landing from './pages/Landing.jsx'
 import Auth from './pages/Auth.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import './styles/auth.css'
-
+import AITutor from "./AITutor";
 export default function App() {
   const [session, setSession] = useState(null)
   const [ready, setReady] = useState(!supabase)
