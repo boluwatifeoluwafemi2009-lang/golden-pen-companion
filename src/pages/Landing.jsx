@@ -1,3 +1,4 @@
+import InstallButton from '../components/InstallButton.jsx'
 import { groups } from '../data/tools.js'
 
 export default function Landing() {
@@ -5,7 +6,7 @@ export default function Landing() {
     <>
       <header className="bar wrap">
         <strong>Golden Pen</strong>
-        <nav><a href="#login">Log in</a><a className="btn" href="#register">Create account</a></nav>
+        <nav><a href="#login">Log in</a><a className="btn" href="#register">Create account</a><InstallButton /></nav>
       </header>
       <main>
         <section className="hero wrap">

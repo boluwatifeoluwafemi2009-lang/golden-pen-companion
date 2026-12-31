@@ -267,35 +267,3 @@ a:hover {
     margin-right: .5rem;
   }
 }
-
-
-/* Landing page contrast and layout refinement */
-.hero {
-  position: relative; isolation: isolate; display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(17rem, .92fr);
-  align-items: center; gap: clamp(2rem, 5vw, 4.5rem); overflow: hidden;
-  padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1.5rem, 5vw, 4rem);
-  border-radius: 0 0 28px 28px; background-color: var(--green-dark);
-  background-image: radial-gradient(circle at 82% 18%, rgba(139,184,145,.22), transparent 30%),
-    radial-gradient(circle at 8% 100%, rgba(181,138,74,.13), transparent 28%),
-    repeating-linear-gradient(transparent 0 2.45rem, rgba(255,255,255,.045) 2.45rem 2.5rem);
-  color: #fff;
-}
-.hero > div:first-child { position: relative; z-index: 1; }
-.hero .tag { display:inline-flex; align-items:center; padding:.4rem .8rem; border:1px solid rgba(255,255,255,.25); border-radius:999px; background:rgba(255,255,255,.09); color:#e5f1e7; font-size:.82rem; font-weight:650; letter-spacing:.02em; }
-.hero h1 { max-width:12ch; margin-top:1.2rem; color:#fff; font-size:clamp(2.7rem,6.5vw,4.6rem); line-height:1.04; letter-spacing:-.035em; }
-.hero h1 em { color:#c5dfc9; font-style:normal; }
-.hero p { max-width:33rem; margin-block:1.25rem 1.6rem; color:rgba(255,255,255,.82); font-size:clamp(1rem,1.5vw,1.12rem); }
-.hero .btn { display:inline-flex; align-items:center; justify-content:center; min-height:3.2rem; padding:.85rem 1.55rem; border:1px solid #fff; border-radius:999px; background:#fff; color:var(--green-dark); font-weight:750; box-shadow:0 10px 25px rgba(0,0,0,.13); }
-.hero .btn:hover { background:#eaf3eb; color:var(--green-dark); }
-.hero .note { margin-top:1rem; margin-bottom:0; color:rgba(255,255,255,.68); font-size:.84rem; }
-.hero .panel { position:relative; z-index:1; padding:clamp(1.25rem,3vw,1.8rem); border:1px solid rgba(255,255,255,.24); border-radius:22px; background:rgba(255,255,255,.97); color:#24372a; box-shadow:0 24px 60px rgba(0,0,0,.2); transform:rotate(1deg); }
-.hero .panel b { display:block; color:var(--green-dark); font-family:var(--sans); font-size:1.05rem; font-weight:750; }
-.hero .panel .ask { margin:1.2rem 0 .8rem; padding:.85rem 1rem; border-radius:13px; background:#edf4ee; color:#284b34; font-size:.93rem; font-weight:650; }
-.hero .panel .answer { margin:0 0 .9rem; color:#526257; font-size:.93rem; line-height:1.65; }
-.hero .panel small { display:inline-block; padding:.3rem .65rem; border-radius:999px; background:#e3efe5; color:#315b3d; font-size:.72rem; font-weight:700; }
-@media (max-width:760px) {
-  .hero { grid-template-columns:1fr; gap:2.2rem; padding:3.2rem 1.35rem 2.8rem; border-radius:0 0 22px 22px; }
-  .hero h1 { max-width:11ch; font-size:clamp(2.55rem,12vw,3.65rem); }
-  .hero .panel { max-width:34rem; width:100%; transform:none; }
-}

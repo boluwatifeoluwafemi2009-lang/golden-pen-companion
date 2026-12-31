@@ -15,3 +15,9 @@ dt{font-weight:600;color:var(--navy)}
 dd{color:var(--muted)}
 footer{padding-block:2rem;color:var(--muted);font-size:.9rem}
 @media(min-width:48rem){.group{grid-template-columns:12rem 1fr}}
+
+/* Install app controls */
+.bar nav { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+.profile-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+button.btn:disabled { opacity:.7; cursor:default; }
+@media(max-width:600px){ .bar nav { gap:.45rem; } }
