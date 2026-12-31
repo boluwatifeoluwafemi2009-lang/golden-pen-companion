@@ -1,0 +1,26 @@
+:root{--navy:#fff;--ink:#fff;--muted:#a1a1a8;--line:#2c2c2e;--gold:#2f80ff;--mint:#1c1c1e;--paper:#000;--cream:#000;color-scheme:dark}
+html body,html body .portal main{background:#000;color:#fff}
+html body h1,html body h2,html body dt,html body strong,html body dd{color:#fff}
+html body h1,html body h2{font-family:var(--sans);font-weight:600}
+html body dd,html body .hero p{color:#a1a1a8}
+html body .btn{background:#fff;color:#000;border:0;border-radius:999px}
+html body .group{border:0;grid-template-columns:1fr}
+html body .group h2{border:0;padding:0}
+html body .group>dl>div,html body .group .auth,html body main.auth,html body .panel{background:#1c1c1e;border:0;border-radius:24px;box-shadow:none;padding:1.25rem}
+html body .group>dl>div:first-child{background:linear-gradient(135deg,#0b3a75,#4d6fb5 60%,#4a3b5c)}
+html body .group>dl>div:first-child dd{color:#fff}
+html body .auth input{background:#2c2c2e;color:#fff;border:0;border-radius:14px}
+html body .auth button:not(.btn){color:#fff}
+html body dd em,html body .tag{background:#2c2c2e;color:#a1a1a8}
+html body .hero{background:#000;color:#fff}
+html body .hero h1,html body .hero h1 em{color:#fff}
+html body .panel .ask,html body .auth .bubble.student{background:#2f80ff;color:#fff}
+html body .panel .answer,html body .auth .bubble.tutor{background:#2c2c2e;color:#fff;border:0}
+html body .portal{display:block}
+html body .portal aside{background:#000;border:0;padding:1.25rem 1.25rem 0}
+html body .portal main{padding:1.25rem 1.25rem 7rem;max-width:48rem;margin-inline:auto}
+html body .portal main>h1{font-size:1.6rem}
+html body .portal nav{position:fixed;left:50%;translate:-50% 0;bottom:calc(.8rem + env(safe-area-inset-bottom,0px));width:min(26rem,100% - 1.5rem);z-index:50;display:flex;flex-direction:row;justify-content:space-around;margin:0;padding:.6rem;background:#1c1c1e;border-radius:28px}
+html body .portal nav a,html body .portal nav button{font:600 .85rem var(--sans);color:#a1a1a8;background:none;border:0;border-radius:18px;padding:.7rem .8rem;text-decoration:none;white-space:nowrap;cursor:pointer}
+html body .portal nav a:first-child{background:#fff;color:#000}
+html body .portal nav a[href="#Understand"],html body .portal nav a[href="#Prepare"],html body .portal nav a[href="#Keep-track"]{display:none}

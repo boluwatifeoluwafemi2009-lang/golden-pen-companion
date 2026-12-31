@@ -1,269 +1,110 @@
-/* Golden Pen Learning Companion — interface-only green theme
-   This file changes presentation only. It does not modify React components,
-   AI requests, Supabase, Netlify functions, routes, or application state. */
+/* GOLDEN PEN DASHBOARD LAYOUT REPAIR */
 
-:root {
-  --navy: #244c3a;
-  --gold: #b58a4a;
-  --line: #dce6dd;
-  --muted: #68766d;
-  --cream: #f5f7f3;
-  --card: #ffffff;
-  --shadow: 0 5px 20px rgba(31, 62, 43, 0.07);
-  --green: #24543c;
-  --green-dark: #193e2b;
-  --green-soft: #e6f1e8;
-  --green-pale: #f1f7f1;
+.portal {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
 }
 
-html {
-  background: var(--cream);
-}
-
-body {
-  background: var(--cream);
-  color: #26332b;
-}
-
-/* Header and navigation */
-.bar {
-  position: relative;
-  padding-block: 1.1rem;
+.portal aside {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 1.5rem 1rem;
   background: #fff;
-  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
 }
 
-.bar strong {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  color: var(--green-dark);
-}
-
-.bar strong::before {
-  content: "GP";
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border-radius: 10px;
-  background: var(--green);
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.bar nav a {
-  color: var(--green-dark);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.bar nav a:hover {
-  color: #4d805d;
-}
-
-/* Buttons */
-.btn {
-  border: 1px solid var(--green);
-  border-radius: 999px;
-  background: var(--green);
-  color: #fff;
-  transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
-}
-
-.btn:hover {
-  background: var(--green-dark);
-  color: #fff;
-  transform: translateY(-1px);
-  box-shadow: var(--shadow);
-}
-
-/* Landing / welcome area */
-.hero {
-  padding-block: 5rem;
-  background: linear-gradient(135deg, #f7faf6 0%, #eaf3eb 100%);
-}
-
-.hero .btn {
-  background: var(--green);
-  border-color: var(--green);
-  color: #fff;
-}
-
-/* Main dashboard heading */
-main.wrap > h1 {
-  background: var(--green);
-  color: #fff;
-  border-radius: 14px;
-  border-bottom: 0;
-  padding: 2rem 1.5rem;
-  margin-block: .5rem 1rem;
-  font-size: clamp(1.6rem, 5vw, 2.5rem);
-  line-height: 1.2;
-}
-
-/* Course and learning sections */
-.group {
-  border: 0;
-  padding-block: 1.5rem;
-  grid-template-columns: 1fr !important;
-}
-
-.group h2 {
-  color: var(--green-dark);
-  font-size: 1.45rem;
-  border-left: 4px solid #7eaa87;
-  padding-left: .75rem;
-}
-
-.group > dl,
-.group .auth dl {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-}
-
-.group > dl > div,
-.group .auth {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  padding: 1.25rem;
-}
-
-.group > dl > div {
-  border-top: 3px solid #7eaa87;
-}
-
-.group > dl dt {
-  color: var(--green-dark);
-  font-size: 1.1rem;
-}
-
-.group > dl .btn {
+.portal aside strong {
   display: block;
-  margin-top: .8rem;
+  color: var(--green-dark);
+  font-size: 1.4rem;
+  margin-bottom: 2rem;
+}
+
+.portal aside nav {
+  display: grid;
+  gap: .65rem;
+}
+
+.portal aside nav a,
+.portal aside nav button {
+  display: block;
+  width: 100%;
+  padding: .75rem 1rem;
   border: 0;
-  cursor: pointer;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--green-dark);
+  text-align: left;
+  text-decoration: none;
   font: inherit;
   font-weight: 600;
+  cursor: pointer;
 }
 
-.group .auth {
-  width: 100%;
-}
-
-.group .auth dt {
-  color: var(--muted);
-  font-size: .85rem;
-}
-
-.group .auth dd {
-  color: var(--green-dark);
-  font-weight: 600;
-}
-
-dd em {
-  display: inline-block;
-  margin-top: .6rem;
-  font-style: normal;
-  font-size: .8rem;
+.portal aside nav a:hover,
+.portal aside nav button:hover {
   background: var(--green-soft);
-  color: var(--green-dark);
-  border-radius: 999px;
-  padding: .15rem .7rem;
 }
 
-/* Sign-in and AI tutor panels */
-main.auth {
-  background: var(--card);
-  color: #26332b;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  border-top: 4px solid #7eaa87;
+.portal main {
+  width: 100%;
+  min-width: 0;
+  max-width: 1200px;
+  margin: 0 auto;
   padding: 1.5rem;
 }
 
-.auth input {
-  background: #fff;
-  color: #26332b;
-  width: 100%;
-  border: 1px solid #cfdacf;
-  border-radius: 9px;
+.portal main > h1 {
+  margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
-.auth input:focus {
-  outline: 2px solid #9bc5a4;
-  outline-offset: 1px;
+.profile-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
-.auth button:not(.btn) {
-  font: inherit;
-  background: #fff;
-  color: var(--green-dark);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: .45rem 1rem;
-  cursor: pointer;
-  justify-self: start;
-}
-
-.auth .bubble {
-  white-space: pre-wrap;
-  padding: .9rem 1rem;
-  border-radius: 14px;
-  margin-block: .7rem;
-}
-
-.auth .bubble.student {
-  background: var(--green);
-  color: #fff;
-  margin-left: 2rem;
-}
-
-.auth .bubble.student b {
-  color: #e0f0e3;
-}
-
-.auth .bubble.tutor {
-  background: var(--green-pale);
-  color: #26332b;
-  border: 1px solid var(--line);
-  margin-right: 1rem;
-}
-
-/* General form and card consistency */
-input,
-textarea,
-select {
-  accent-color: var(--green);
-}
-
-a {
-  color: var(--green);
-}
-
-a:hover {
-  color: var(--green-dark);
-}
-
-@media (max-width: 640px) {
-  .hero {
-    padding-block: 3rem;
+@media (max-width: 760px) {
+  .portal {
+    display: block;
   }
 
-  main.auth {
+  .portal aside {
+    position: relative;
+    height: auto;
+    padding: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .portal aside strong {
+    margin-bottom: .75rem;
+  }
+
+  .portal aside nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+  }
+
+  .portal aside nav a,
+  .portal aside nav button {
+    width: auto;
+    padding: .55rem .7rem;
+    font-size: .85rem;
+  }
+
+  .portal main {
     padding: 1rem;
   }
 
-  .auth .bubble.student {
-    margin-left: .5rem;
-  }
-
-  .auth .bubble.tutor {
-    margin-right: .5rem;
+  .portal main > h1 {
+    font-size: 1.8rem;
+    padding: 1.2rem;
   }
 }

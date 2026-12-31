@@ -13,3 +13,4 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     })
   })
 }
+import './styles/dark.css'
