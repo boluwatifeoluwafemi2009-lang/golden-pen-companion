@@ -1,0 +1,301 @@
+/* Golden Pen Learning Companion — interface-only green theme
+   This file changes presentation only. It does not modify React components,
+   AI requests, Supabase, Netlify functions, routes, or application state. */
+
+:root {
+  --navy: #244c3a;
+  --gold: #b58a4a;
+  --line: #dce6dd;
+  --muted: #68766d;
+  --cream: #f5f7f3;
+  --card: #ffffff;
+  --shadow: 0 5px 20px rgba(31, 62, 43, 0.07);
+  --green: #24543c;
+  --green-dark: #193e2b;
+  --green-soft: #e6f1e8;
+  --green-pale: #f1f7f1;
+}
+
+html {
+  background: var(--cream);
+}
+
+body {
+  background: var(--cream);
+  color: #26332b;
+}
+
+/* Header and navigation */
+.bar {
+  position: relative;
+  padding-block: 1.1rem;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar strong {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--green-dark);
+}
+
+.bar strong::before {
+  content: "GP";
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.bar nav a {
+  color: var(--green-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bar nav a:hover {
+  color: #4d805d;
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+
+.btn:hover {
+  background: var(--green-dark);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+/* Landing / welcome area */
+.hero {
+  padding-block: 5rem;
+  background: linear-gradient(135deg, #f7faf6 0%, #eaf3eb 100%);
+}
+
+.hero .btn {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+/* Main dashboard heading */
+main.wrap > h1 {
+  background: var(--green);
+  color: #fff;
+  border-radius: 14px;
+  border-bottom: 0;
+  padding: 2rem 1.5rem;
+  margin-block: .5rem 1rem;
+  font-size: clamp(1.6rem, 5vw, 2.5rem);
+  line-height: 1.2;
+}
+
+/* Course and learning sections */
+.group {
+  border: 0;
+  padding-block: 1.5rem;
+  grid-template-columns: 1fr !important;
+}
+
+.group h2 {
+  color: var(--green-dark);
+  font-size: 1.45rem;
+  border-left: 4px solid #7eaa87;
+  padding-left: .75rem;
+}
+
+.group > dl,
+.group .auth dl {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.group > dl > div,
+.group .auth {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.group > dl > div {
+  border-top: 3px solid #7eaa87;
+}
+
+.group > dl dt {
+  color: var(--green-dark);
+  font-size: 1.1rem;
+}
+
+.group > dl .btn {
+  display: block;
+  margin-top: .8rem;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.group .auth {
+  width: 100%;
+}
+
+.group .auth dt {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.group .auth dd {
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+dd em {
+  display: inline-block;
+  margin-top: .6rem;
+  font-style: normal;
+  font-size: .8rem;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  border-radius: 999px;
+  padding: .15rem .7rem;
+}
+
+/* Sign-in and AI tutor panels */
+main.auth {
+  background: var(--card);
+  color: #26332b;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border-top: 4px solid #7eaa87;
+  padding: 1.5rem;
+}
+
+.auth input {
+  background: #fff;
+  color: #26332b;
+  width: 100%;
+  border: 1px solid #cfdacf;
+  border-radius: 9px;
+}
+
+.auth input:focus {
+  outline: 2px solid #9bc5a4;
+  outline-offset: 1px;
+}
+
+.auth button:not(.btn) {
+  font: inherit;
+  background: #fff;
+  color: var(--green-dark);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .45rem 1rem;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.auth .bubble {
+  white-space: pre-wrap;
+  padding: .9rem 1rem;
+  border-radius: 14px;
+  margin-block: .7rem;
+}
+
+.auth .bubble.student {
+  background: var(--green);
+  color: #fff;
+  margin-left: 2rem;
+}
+
+.auth .bubble.student b {
+  color: #e0f0e3;
+}
+
+.auth .bubble.tutor {
+  background: var(--green-pale);
+  color: #26332b;
+  border: 1px solid var(--line);
+  margin-right: 1rem;
+}
+
+/* General form and card consistency */
+input,
+textarea,
+select {
+  accent-color: var(--green);
+}
+
+a {
+  color: var(--green);
+}
+
+a:hover {
+  color: var(--green-dark);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-block: 3rem;
+  }
+
+  main.auth {
+    padding: 1rem;
+  }
+
+  .auth .bubble.student {
+    margin-left: .5rem;
+  }
+
+  .auth .bubble.tutor {
+    margin-right: .5rem;
+  }
+}
+
+
+/* Landing page contrast and layout refinement */
+.hero {
+  position: relative; isolation: isolate; display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(17rem, .92fr);
+  align-items: center; gap: clamp(2rem, 5vw, 4.5rem); overflow: hidden;
+  padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1.5rem, 5vw, 4rem);
+  border-radius: 0 0 28px 28px; background-color: var(--green-dark);
+  background-image: radial-gradient(circle at 82% 18%, rgba(139,184,145,.22), transparent 30%),
+    radial-gradient(circle at 8% 100%, rgba(181,138,74,.13), transparent 28%),
+    repeating-linear-gradient(transparent 0 2.45rem, rgba(255,255,255,.045) 2.45rem 2.5rem);
+  color: #fff;
+}
+.hero > div:first-child { position: relative; z-index: 1; }
+.hero .tag { display:inline-flex; align-items:center; padding:.4rem .8rem; border:1px solid rgba(255,255,255,.25); border-radius:999px; background:rgba(255,255,255,.09); color:#e5f1e7; font-size:.82rem; font-weight:650; letter-spacing:.02em; }
+.hero h1 { max-width:12ch; margin-top:1.2rem; color:#fff; font-size:clamp(2.7rem,6.5vw,4.6rem); line-height:1.04; letter-spacing:-.035em; }
+.hero h1 em { color:#c5dfc9; font-style:normal; }
+.hero p { max-width:33rem; margin-block:1.25rem 1.6rem; color:rgba(255,255,255,.82); font-size:clamp(1rem,1.5vw,1.12rem); }
+.hero .btn { display:inline-flex; align-items:center; justify-content:center; min-height:3.2rem; padding:.85rem 1.55rem; border:1px solid #fff; border-radius:999px; background:#fff; color:var(--green-dark); font-weight:750; box-shadow:0 10px 25px rgba(0,0,0,.13); }
+.hero .btn:hover { background:#eaf3eb; color:var(--green-dark); }
+.hero .note { margin-top:1rem; margin-bottom:0; color:rgba(255,255,255,.68); font-size:.84rem; }
+.hero .panel { position:relative; z-index:1; padding:clamp(1.25rem,3vw,1.8rem); border:1px solid rgba(255,255,255,.24); border-radius:22px; background:rgba(255,255,255,.97); color:#24372a; box-shadow:0 24px 60px rgba(0,0,0,.2); transform:rotate(1deg); }
+.hero .panel b { display:block; color:var(--green-dark); font-family:var(--sans); font-size:1.05rem; font-weight:750; }
+.hero .panel .ask { margin:1.2rem 0 .8rem; padding:.85rem 1rem; border-radius:13px; background:#edf4ee; color:#284b34; font-size:.93rem; font-weight:650; }
+.hero .panel .answer { margin:0 0 .9rem; color:#526257; font-size:.93rem; line-height:1.65; }
+.hero .panel small { display:inline-block; padding:.3rem .65rem; border-radius:999px; background:#e3efe5; color:#315b3d; font-size:.72rem; font-weight:700; }
+@media (max-width:760px) {
+  .hero { grid-template-columns:1fr; gap:2.2rem; padding:3.2rem 1.35rem 2.8rem; border-radius:0 0 22px 22px; }
+  .hero h1 { max-width:11ch; font-size:clamp(2.55rem,12vw,3.65rem); }
+  .hero .panel { max-width:34rem; width:100%; transform:none; }
+}

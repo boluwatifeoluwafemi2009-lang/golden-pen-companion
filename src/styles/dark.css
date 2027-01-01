@@ -1,26 +1,243 @@
-:root{--navy:#fff;--ink:#fff;--muted:#a1a1a8;--line:#2c2c2e;--gold:#2f80ff;--mint:#1c1c1e;--paper:#000;--cream:#000;color-scheme:dark}
-html body,html body .portal main{background:#000;color:#fff}
-html body h1,html body h2,html body dt,html body strong,html body dd{color:#fff}
-html body h1,html body h2{font-family:var(--sans);font-weight:600}
-html body dd,html body .hero p{color:#a1a1a8}
-html body .btn{background:#fff;color:#000;border:0;border-radius:999px}
-html body .group{border:0;grid-template-columns:1fr}
-html body .group h2{border:0;padding:0}
-html body .group>dl>div,html body .group .auth,html body main.auth,html body .panel{background:#1c1c1e;border:0;border-radius:24px;box-shadow:none;padding:1.25rem}
-html body .group>dl>div:first-child{background:linear-gradient(135deg,#0b3a75,#4d6fb5 60%,#4a3b5c)}
-html body .group>dl>div:first-child dd{color:#fff}
-html body .auth input{background:#2c2c2e;color:#fff;border:0;border-radius:14px}
-html body .auth button:not(.btn){color:#fff}
-html body dd em,html body .tag{background:#2c2c2e;color:#a1a1a8}
-html body .hero{background:#000;color:#fff}
-html body .hero h1,html body .hero h1 em{color:#fff}
-html body .panel .ask,html body .auth .bubble.student{background:#2f80ff;color:#fff}
-html body .panel .answer,html body .auth .bubble.tutor{background:#2c2c2e;color:#fff;border:0}
-html body .portal{display:block}
-html body .portal aside{background:#000;border:0;padding:1.25rem 1.25rem 0}
-html body .portal main{padding:1.25rem 1.25rem 7rem;max-width:48rem;margin-inline:auto}
-html body .portal main>h1{font-size:1.6rem}
-html body .portal nav{position:fixed;left:50%;translate:-50% 0;bottom:calc(.8rem + env(safe-area-inset-bottom,0px));width:min(26rem,100% - 1.5rem);z-index:50;display:flex;flex-direction:row;justify-content:space-around;margin:0;padding:.6rem;background:#1c1c1e;border-radius:28px}
-html body .portal nav a,html body .portal nav button{font:600 .85rem var(--sans);color:#a1a1a8;background:none;border:0;border-radius:18px;padding:.7rem .8rem;text-decoration:none;white-space:nowrap;cursor:pointer}
-html body .portal nav a:first-child{background:#fff;color:#000}
-html body .portal nav a[href="#Understand"],html body .portal nav a[href="#Prepare"],html body .portal nav a[href="#Keep-track"]{display:none}
+
+:root {
+  --navy: #174d35;
+  --ink: #26382d;
+  --muted: #748078;
+  --line: #e1eae2;
+  --gold: #c49a50;
+  --mint: #eaf3ec;
+  --paper: #ffffff;
+  --cream: #f5f8f5;
+  --green: #17633e;
+  --green-dark: #123e2b;
+  --green-soft: #e6f1e8;
+  --green-pale: #f1f7f1;
+  --shadow: 0 5px 22px rgba(23, 77, 53, .07);
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+html body .portal main {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+html body h1,
+html body h2,
+html body dt,
+html body strong,
+html body dd {
+  color: var(--green-dark);
+}
+
+html body h1,
+html body h2 {
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
+html body dd,
+html body .hero p {
+  color: var(--muted);
+}
+
+html body .btn {
+  background: var(--green);
+  color: #fff;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  font-weight: 650;
+}
+
+html body .btn:hover {
+  background: var(--green-dark);
+  color: #fff;
+}
+
+html body .group {
+  border: 0;
+  grid-template-columns: 1fr;
+}
+
+html body .group h2 {
+  border: 0;
+  border-left: 4px solid #83ad8c;
+  padding-left: .8rem;
+}
+
+html body .group > dl > div,
+html body .group .auth,
+html body main.auth,
+html body .panel {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+html body .group > dl > div:first-child {
+  background: linear-gradient(135deg, #174d35, #28764d);
+}
+
+html body .group > dl > div:first-child dt,
+html body .group > dl > div:first-child dd {
+  color: #fff;
+}
+
+html body .auth input,
+html body input,
+html body textarea,
+html body select {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #d5e2d7;
+  border-radius: 12px;
+}
+
+html body .auth input:focus {
+  outline: 2px solid #a6c9ad;
+  outline-offset: 1px;
+}
+
+html body .auth button:not(.btn) {
+  color: var(--green-dark);
+  background: var(--green-pale);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+html body dd em,
+html body .tag {
+  background: var(--green-soft);
+  color: var(--green-dark);
+  border-radius: 999px;
+}
+
+html body .hero {
+  background: #edf5ee;
+  color: var(--green-dark);
+}
+
+html body .hero h1,
+html body .hero h1 em {
+  color: var(--green-dark);
+}
+
+html body .panel .ask,
+html body .auth .bubble.student {
+  background: var(--green);
+  color: #fff;
+  border-radius: 14px;
+}
+
+html body .panel .answer,
+html body .auth .bubble.tutor {
+  background: var(--green-pale);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+/* Mobile-friendly dashboard */
+html body .portal {
+  display: block;
+}
+
+html body .portal aside {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 1.25rem 1.25rem 0;
+}
+
+html body .portal main {
+  padding: 1.25rem 1.25rem 7rem;
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+html body .portal main > h1 {
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+
+/* Bottom navigation */
+html body .portal nav {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(.8rem + env(safe-area-inset-bottom, 0px));
+  width: min(26rem, calc(100% - 1.5rem));
+  z-index: 50;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  margin: 0;
+  padding: .6rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 8px 30px rgba(23, 77, 53, .15);
+}
+
+html body .portal nav a,
+html body .portal nav button {
+  font: 600 .85rem var(--sans);
+  color: var(--green-dark);
+  background: transparent;
+  border: 0;
+  border-radius: 16px;
+  padding: .7rem .8rem;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+html body .portal nav a:first-child {
+  background: var(--green);
+  color: #fff;
+}
+
+html body .portal nav a[href="#Understand"],
+html body .portal nav a[href="#Prepare"],
+html body .portal nav a[href="#Keep-track"] {
+  display: none;
+}
+
+/* Responsive adjustments */
+@media (min-width: 850px) {
+  html body .portal aside {
+    padding-inline: 2rem;
+  }
+
+  html body .portal main {
+    padding-top: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  html body .portal main {
+    padding-inline: 1rem;
+  }
+
+  html body .portal main > h1 {
+    font-size: 1.55rem;
+  }
+}
+.portal main {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #26382d !important;
+}
+
+.portal main > * {
+  visibility: visible !important;
+  opacity: 1 !important;
+}

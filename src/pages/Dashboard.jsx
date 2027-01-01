@@ -3,18 +3,26 @@ import { useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 import { groups } from '../data/tools.js'
 import AITutor from '../AITutor.jsx'
+import '../styles/gpdash.css'
 
 const fields = [['full_name', 'Full name'], ['institution', 'Institution'], ['department', 'Department'],
   ['course', 'Course of study'], ['level', 'Current level'], ['session', 'Academic session'], ['semester', 'Current semester']]
+const nav = [['Home', '⌂'], ['Learn', '▣'], ['Activity', '◷'], ['Profile', '◉']]
+const icons = ['✦', '▤', '✓', '◷']
 
 export default function Dashboard({ user }) {
   const p = user.user_metadata
+  const [view, setView] = useState('Home')
   const [editing, setEditing] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
-
   const [tutor, setTutor] = useState(false)
   if (tutor) return <AITutor onBack={() => setTutor(false)} />
+
+  const name = p.full_name || user.email
+  const initials = name.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase()
+  const all = groups.flatMap(g => g.tools)
+  const quick = [...all.filter(t => t[0] === 'AI Learning Room'), ...all.filter(t => t[0] !== 'AI Learning Room')].slice(0, 4)
 
   async function save(e) {
     e.preventDefault()
@@ -29,47 +37,68 @@ export default function Dashboard({ user }) {
     setBusy(false)
   }
 
+  const card = ([title, text], i) => (
+    <button className="gp-card" key={title} onClick={() => title === 'AI Learning Room' && setTutor(true)}>
+      <span className="gp-icon">{icons[i % 4]}</span>
+      <strong>{title}</strong>
+      <small>{text}</small>
+      <em>{title === 'AI Learning Room' ? 'Open →' : 'Coming soon'}</em>
+    </button>
+  )
+
   return (
-    <>
-      <div className="portal">
+    <div className="gpd">
       <aside>
-        <strong>Golden Pen</strong>
+        <div className="gp-brand"><b>GP</b><div><strong>Golden Pen</strong><small>LEARNING COMPANION</small></div></div>
+        <p className="gp-label">WORKSPACE</p>
         <nav>
-          <a href="#home">Dashboard</a>
-          <a href="#profile">Profile</a>
-          <button onClick={() => setTutor(true)}>AI Tutor</button>
-          {groups.map(g => <a key={g.name} href={'#' + g.name.replaceAll(' ', '-')}>{g.name}</a>)}
-          <button onClick={() => { location.hash = ''; supabase.auth.signOut() }}>Log out</button>
+          {nav.map(([n, icon]) => <button key={n} className={view === n ? 'on' : ''} onClick={() => setView(n)}><span>{icon}</span>{n}</button>)}
         </nav>
       </aside>
-      <main id="home">
-        <h1>Welcome, {p.full_name || user.email}</h1>
-        <section className="group" id="profile">
-          <div className="profile-heading"><h2>Profile</h2><InstallButton /></div>
-          <div className="auth" style={{ margin: 0 }}>
-            {editing ? (
-              <form onSubmit={save}>
-                {fields.map(([n, label]) => <label key={n}>{label}<input name={n} defaultValue={p[n] || ''} required={n === 'full_name'} /></label>)}
-                <button className="btn" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
-                <button type="button" onClick={() => setEditing(false)}>Cancel</button>
-              </form>
-            ) : (
-              <>
-                <dl>{fields.slice(1).map(([n, label]) => <div key={n}><dt>{label}</dt><dd>{p[n] || 'Not added'}</dd></div>)}</dl>
-                <p><button className="btn" onClick={() => { setMessage(''); setEditing(true) }}>Edit profile</button></p>
-              </>
-            )}
-            <p role="status">{message}</p>
-          </div>
-        </section>
-        {groups.map(g => (
-          <section className="group" key={g.name} id={g.name.replaceAll(' ', '-')}>
-            <h2>{g.name}</h2>
-            <dl>{g.tools.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text} {name === 'AI Learning Room' ? <button className="btn" onClick={() => setTutor(true)}>Open</button> : <em>Coming soon.</em>}</dd></div>)}</dl>
-          </section>
-        ))}
-      </main>
+      <div className="gp-right">
+        <header><span className="gp-label">YOUR PERSONAL LEARNING SPACE</span><button className="gp-avatar" onClick={() => setView('Profile')}>{initials}</button></header>
+        <main>
+          {view === 'Home' && <>
+            <p className="gp-label">WELCOME BACK</p>
+            <div className="gp-top">
+              <div><h1>Hello, {name.split(' ')[0]} <i>✦</i></h1><p className="gp-muted">Ready to make today a good day for learning?</p></div>
+              <span className="gp-pill">✦ YOUR LEARNING JOURNEY</span>
+            </div>
+            <section className="gp-hero">
+              <div>
+                <p className="gp-label">YOUR NEXT STEP</p>
+                <h2>Learn something.<br />Grow every day.</h2>
+                <p>Your learning space is ready when you are.</p>
+                <button onClick={() => setView('Learn')}>Continue learning →</button>
+              </div>
+              <div className="gp-orbit"><span>✦</span></div>
+            </section>
+            <p className="gp-label">GET STARTED</p>
+            <div className="gp-top"><h3>Quick access</h3><span className="gp-muted">Choose a tool to begin</span></div>
+            <div className="gp-grid">{quick.map(card)}</div>
+          </>}
+          {view === 'Learn' && groups.map(g => <section key={g.name}><h3>{g.name}</h3><div className="gp-grid">{g.tools.map(card)}</div></section>)}
+          {view === 'Activity' && <><h1>Activity</h1><p className="gp-muted">No activity to show yet.</p></>}
+          {view === 'Profile' && <>
+            <h1>Profile</h1>
+            <InstallButton />
+            <div className="auth" style={{ margin: 0 }}>
+              {editing ? (
+                <form onSubmit={save}>
+                  {fields.map(([n, label]) => <label key={n}>{label}<input name={n} defaultValue={p[n] || ''} required={n === 'full_name'} /></label>)}
+                  <button className="btn" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
+                  <button type="button" onClick={() => setEditing(false)}>Cancel</button>
+                </form>
+              ) : <>
+                <dl>{fields.map(([n, label]) => <div key={n}><dt>{label}</dt><dd>{p[n] || 'Not added'}</dd></div>)}</dl>
+                <button className="btn" onClick={() => { setMessage(''); setEditing(true) }}>Edit profile</button>
+              </>}
+              <p role="status">{message}</p>
+              <button onClick={() => supabase.auth.signOut()}>Log out</button>
+            </div>
+          </>}
+        </main>
       </div>
-    </>
+    </div>
   )
 }
