@@ -54,7 +54,7 @@ export default function LectureCompanion() {
       for (let i = 0; i < chunks.length; i += 9) {
         const messages = chunks.slice(i, i + 9).map(c => ({ role: 'student', text: c }))
         messages.push({ role: 'student', text: 'Summarise the lecture text above: key points, important terms, and 5 likely exam questions. Use only what is in the text.' })
-        const res = await fetch('/.netlify/functions/ai-tutor', {
+        const res = await fetch('/api/tutor', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
           body: JSON.stringify({ messages }),

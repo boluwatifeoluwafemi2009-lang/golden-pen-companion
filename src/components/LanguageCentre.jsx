@@ -19,7 +19,7 @@ export default function LanguageCentre() {
     setBusy(true); setResult('Please wait…')
     try {
       const { data: { session } } = await supabase.auth.getSession()
-      const res = await fetch('/.netlify/functions/ai-tutor', {
+      const res = await fetch('/api/tutor', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
         body: JSON.stringify({ messages: [{ role: 'student', text }, { role: 'student', text: modes[mode](language) }] }),

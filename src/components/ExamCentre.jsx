@@ -28,7 +28,7 @@ export default function ExamCentre() {
       const { data: { session } } = await supabase.auth.getSession()
       const messages = source.match(/[\s\S]{1,3800}/g).map(c => ({ role: 'student', text: c }))
       messages.push({ role: 'student', text: `Set ${count} multiple-choice exam questions from the topic or notes above. Reply with only a JSON array like [{"q":"question","options":["a","b","c","d"],"answer":0,"why":"short reason"}]. "answer" is the position of the correct option, starting at 0.` })
-      const res = await fetch('/.netlify/functions/ai-tutor', {
+      const res = await fetch('/api/tutor', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
         body: JSON.stringify({ messages }),

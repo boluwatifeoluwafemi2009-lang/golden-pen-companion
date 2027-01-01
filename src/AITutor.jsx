@@ -13,7 +13,7 @@ export default function AITutor({ onBack }) {
     setBusy(true); setError('')
     try {
       const { data } = await supabase.auth.getSession()
-      const res = await fetch('/.netlify/functions/ai-tutor', {
+      const res = await fetch('/api/tutor', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token}` },
         body: JSON.stringify({ messages: next }),

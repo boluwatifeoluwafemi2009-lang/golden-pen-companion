@@ -14,7 +14,7 @@ export default function LectureRecovery() {
       const { data: { session } } = await supabase.auth.getSession()
       const messages = (notes.match(/[\s\S]{1,3800}/g) || []).map(c => ({ role: 'student', text: c }))
       messages.push({ role: 'student', text: `I missed a lecture on "${topic}". Teach me in simple steps, with examples, then give 5 practice questions. Use any notes I sent above. Clearly say which parts are general explanation and not from my notes.` })
-      const res = await fetch('/.netlify/functions/ai-tutor', {
+      const res = await fetch('/api/tutor', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
         body: JSON.stringify({ messages }),
