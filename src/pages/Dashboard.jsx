@@ -1,5 +1,6 @@
 import InstallButton from '../components/InstallButton.jsx'
 import NelfundTracker from '../components/NelfundTracker.jsx'
+import LanguageCentre from '../components/LanguageCentre.jsx'
 import LectureRecovery from '../components/LectureRecovery.jsx'
 import LectureCompanion from '../components/LectureCompanion.jsx'
 import { useState } from 'react'
@@ -44,11 +45,11 @@ export default function Dashboard({ user }) {
     const nelf = /nelfund/i.test(title)
     const ai = title === 'AI Learning Room'
     return (
-      <button className="gp-card" key={title} onClick={() => { if (ai) setTutor(true); if (nelf) setView('NELFUND'); if (/lecture companion/i.test(title)) setView('Lecture'); if (/recovery/i.test(title)) setView('Recovery') }}>
+      <button className="gp-card" key={title} onClick={() => { if (ai) setTutor(true); if (nelf) setView('NELFUND'); if (/lecture companion/i.test(title)) setView('Lecture'); if (/recovery/i.test(title)) setView('Recovery'); if (/language/i.test(title)) setView('Language') }}>
         <span className="gp-icon">{icons[i % 4]}</span>
         <strong>{title}</strong>
         <small>{text}</small>
-        <em>{ai || nelf || /recovery/i.test(title) || /lecture companion/i.test(title) ? 'Open →' : 'Coming soon'}</em>
+        <em>{ai || nelf || /language/i.test(title) || /recovery/i.test(title) || /lecture companion/i.test(title) ? 'Open →' : 'Coming soon'}</em>
       </button>
     )
   }
@@ -86,6 +87,7 @@ export default function Dashboard({ user }) {
           </>}
           {view === 'Learn' && groups.map(g => <section key={g.name}><h3>{g.name}</h3><div className="gp-grid">{g.tools.map(card)}</div></section>)}
           {view === 'NELFUND' && <NelfundTracker saved={p.nelfund} />}
+          {view === 'Language' && <LanguageCentre />}
           {view === 'Recovery' && <LectureRecovery />}
           {view === 'Lecture' && <LectureCompanion />}
           {view === 'Activity' && <><h1>Activity</h1><p className="gp-muted">No activity to show yet.</p></>}
